@@ -201,19 +201,3 @@ cd backend
 .\.venv\Scripts\python.exe -m app.backup restore 'D:\path\to\backup.zip'
 ```
 
----
-
-## Sample Synthetic Test Case
-
-To run a complete end-to-end check (2-page native PDF, scanned PNG for OCR, and plain text Discharge Summary covering all 5 discrepancy rules), upload the sample files from [`examples/complete-system-check/`](examples/complete-system-check):
-
-1. `01_Admission_Note_CASE-2026-SYSCHECK.pdf` → **Admission note**
-2. `02_Medication_List_CASE-2026-SYSCHECK.png` → **Medication list**
-3. `03_Discharge_Summary_CASE-2026-SYSCHECK.txt` → **Discharge summary**
-4. `03_Discharge_Summary_CASE-2026-SYSCHECK_Corrected.txt` → Upload via **Replace** to test automatic finding retirement and case finalization.
-
----
-
-## Disclaimer
-
-Intended solely for synthetic clinical test data and academic/demonstration purposes. Never upload real Protected Health Information (PHI) or use outputs for patient care decisions.
