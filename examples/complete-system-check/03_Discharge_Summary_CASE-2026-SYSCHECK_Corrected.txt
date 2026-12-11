@@ -1,0 +1,15 @@
+SYNTHETIC TEST RECORD - NOT FOR CLINICAL USE
+Discharge Summary
+Case code: CASE-2026-SYSCHECK
+Patient ID: PAT-SYS-901
+Discharge date: 2026-12-05
+Diagnosis:
+Type 2 diabetes mellitus, hypertension, and hypothyroidism.
+Allergy: Penicillin, Sulfa drugs
+Follow-up: Endocrinology and Cardiology clinic in 7 days after discharge.
+Complete medication list:
+Metformin 500 mg oral twice daily
+Amlodipine 5 mg oral once daily
+Atorvastatin 20 mg oral at bedtime
+Levothyroxine 100 mcg oral once daily
+Lisinopril 10 mg oral once daily

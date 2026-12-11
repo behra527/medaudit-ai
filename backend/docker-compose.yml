@@ -1,0 +1,90 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?Set POSTGRES_ADMIN_PASSWORD in .env}
+      POSTGRES_DB: medaudit_ai
+    ports:
+       - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d medaudit_ai"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    profiles: ['full']
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://medaudit_app:${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}@db:5432/medaudit_ai
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      DATA_ROOT: /code/data
+      MODEL_DIRECTORY: /code/models
+      OLLAMA_URL: http://ollama:11434
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:1.5b}
+      RAG_MODE: ${RAG_MODE:-extractive}
+    volumes:
+      - app_data:/code/data
+      - ./models:/code/models:ro
+    ports:
+      - '127.0.0.1:8000:8000'
+    healthcheck:
+      test: ['CMD', 'python', '-c', "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    profiles: ['full']
+    build: ../frontend
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:5173:80'
+    depends_on:
+      api:
+        condition: service_healthy
+
+  worker:
+    profiles: ['full']
+    build: .
+    restart: unless-stopped
+    command: ['python', '-m', 'app.worker']
+    environment:
+      DATABASE_URL: postgresql+psycopg://medaudit_app:${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}@db:5432/medaudit_ai
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      DATA_ROOT: /code/data
+      MODEL_DIRECTORY: /code/models
+      OLLAMA_URL: http://ollama:11434
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      RAG_MODE: ${RAG_MODE:-extractive}
+    volumes:
+      - app_data:/code/data
+      - ./models:/code/models:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  ollama:
+    profiles: ['full']
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+    # Internal-only: no host port published. Download model once during setup.
+
+volumes:
+  postgres_data:
+  app_data:
+  ollama_data:

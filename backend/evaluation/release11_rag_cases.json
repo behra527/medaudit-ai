@@ -1,0 +1,355 @@
+[
+  {
+    "id": "r11-1",
+    "passages": [
+      [
+        "Medication",
+        "Current medications:"
+      ],
+      [
+        "Other",
+        "Type 2 diabetes mellitus and hypertension."
+      ],
+      [
+        "Medication",
+        "Metformin 500 mg oral twice daily"
+      ],
+      [
+        "Medication",
+        "Amlodipine 5 mg oral once daily"
+      ],
+      [
+        "Medication",
+        "Atorvastatin 20 mg oral at bedtime"
+      ],
+      [
+        "Allergy",
+        "Allergy: Penicillin"
+      ],
+      [
+        "Follow-up",
+        "Follow-up: Internal Medicine clinic in 7 days after discharge."
+      ],
+      [
+        "Medication",
+        "Complete medication list:"
+      ],
+      [
+        "Medication",
+        "Metformin 1000 mg oral twice daily"
+      ],
+      [
+        "Medication",
+        "Amlodipine 5 mg oral twice daily"
+      ],
+      [
+        "Allergy",
+        "Allergy: No known drug allergies"
+      ],
+      [
+        "Follow-up",
+        "Follow-up: Not arranged"
+      ]
+    ],
+    "question": "Blood pressure medication",
+    "expected": [
+      3,
+      9
+    ],
+    "abstain": false
+  },
+  {
+    "id": "r11-2",
+    "passages": [
+      [
+        "Medication",
+        "Current medications:"
+      ],
+      [
+        "Other",
+        "Type 2 diabetes mellitus and hypertension."
+      ],
+      [
+        "Medication",
+        "Metformin 500 mg oral twice daily"
+      ],
+      [
+        "Medication",
+        "Amlodipine 5 mg oral once daily"
+      ],
+      [
+        "Medication",
+        "Atorvastatin 20 mg oral at bedtime"
+      ],
+      [
+        "Allergy",
+        "Allergy: Penicillin"
+      ],
+      [
+        "Follow-up",
+        "Follow-up: Internal Medicine clinic in 7 days after discharge."
+      ],
+      [
+        "Medication",
+        "Complete medication list:"
+      ],
+      [
+        "Medication",
+        "Metformin 1000 mg oral twice daily"
+      ],
+      [
+        "Medication",
+        "Amlodipine 5 mg oral twice daily"
+      ],
+      [
+        "Allergy",
+        "Allergy: No known drug allergies"
+      ],
+      [
+        "Follow-up",
+        "Follow-up: Not arranged"
+      ]
+    ],
+    "question": "Cholesterol lowering medication",
+    "expected": [
+      4
+    ],
+    "abstain": false
+  },
+  {
+    "id": "r11-3",
+    "passages": [
+      [
+        "Medication",
+        "Current medications:"
+      ],
+      [
+        "Other",
+        "Type 2 diabetes mellitus and hypertension."
+      ],
+      [
+        "Medication",
+        "Metformin 500 mg oral twice daily"
+      ],
+      [
+        "Medication",
+        "Amlodipine 5 mg oral once daily"
+      ],
+      [
+        "Medication",
+        "Atorvastatin 20 mg oral at bedtime"
+      ],
+      [
+        "Allergy",
+        "Allergy: Penicillin"
+      ],
+      [
+        "Follow-up",
+        "Follow-up: Internal Medicine clinic in 7 days after discharge."
+      ],
+      [
+        "Medication",
+        "Complete medication list:"
+      ],
+      [
+        "Medication",
+        "Metformin 1000 mg oral twice daily"
+      ],
+      [
+        "Medication",
+        "Amlodipine 5 mg oral twice daily"
+      ],
+      [
+        "Allergy",
+        "Allergy: No known drug allergies"
+      ],
+      [
+        "Follow-up",
+        "Follow-up: Not arranged"
+      ]
+    ],
+    "question": "Metformin dosage",
+    "expected": [
+      2,
+      8
+    ],
+    "abstain": false
+  },
+  {
+    "id": "r11-4",
+    "passages": [
+      [
+        "Medication",
+        "Current medications:"
+      ],
+      [
+        "Other",
+        "Type 2 diabetes mellitus and hypertension."
+      ],
+      [
+        "Medication",
+        "Metformin 500 mg oral twice daily"
+      ],
+      [
+        "Medication",
+        "Amlodipine 5 mg oral once daily"
+      ],
+      [
+        "Medication",
+        "Atorvastatin 20 mg oral at bedtime"
+      ],
+      [
+        "Allergy",
+        "Allergy: Penicillin"
+      ],
+      [
+        "Follow-up",
+        "Follow-up: Internal Medicine clinic in 7 days after discharge."
+      ],
+      [
+        "Medication",
+        "Complete medication list:"
+      ],
+      [
+        "Medication",
+        "Metformin 1000 mg oral twice daily"
+      ],
+      [
+        "Medication",
+        "Amlodipine 5 mg oral twice daily"
+      ],
+      [
+        "Allergy",
+        "Allergy: No known drug allergies"
+      ],
+      [
+        "Follow-up",
+        "Follow-up: Not arranged"
+      ]
+    ],
+    "question": "Patient drug allergies",
+    "expected": [
+      5,
+      10
+    ],
+    "abstain": false
+  },
+  {
+    "id": "r11-5",
+    "passages": [
+      [
+        "Medication",
+        "Current medications:"
+      ],
+      [
+        "Other",
+        "Type 2 diabetes mellitus and hypertension."
+      ],
+      [
+        "Medication",
+        "Metformin 500 mg oral twice daily"
+      ],
+      [
+        "Medication",
+        "Amlodipine 5 mg oral once daily"
+      ],
+      [
+        "Medication",
+        "Atorvastatin 20 mg oral at bedtime"
+      ],
+      [
+        "Allergy",
+        "Allergy: Penicillin"
+      ],
+      [
+        "Follow-up",
+        "Follow-up: Internal Medicine clinic in 7 days after discharge."
+      ],
+      [
+        "Medication",
+        "Complete medication list:"
+      ],
+      [
+        "Medication",
+        "Metformin 1000 mg oral twice daily"
+      ],
+      [
+        "Medication",
+        "Amlodipine 5 mg oral twice daily"
+      ],
+      [
+        "Allergy",
+        "Allergy: No known drug allergies"
+      ],
+      [
+        "Follow-up",
+        "Follow-up: Not arranged"
+      ]
+    ],
+    "question": "Follow-up appointment",
+    "expected": [
+      6,
+      11
+    ],
+    "abstain": false
+  },
+  {
+    "id": "r11-6",
+    "passages": [
+      [
+        "Medication",
+        "Current medications:"
+      ],
+      [
+        "Other",
+        "Type 2 diabetes mellitus and hypertension."
+      ],
+      [
+        "Medication",
+        "Metformin 500 mg oral twice daily"
+      ],
+      [
+        "Medication",
+        "Amlodipine 5 mg oral once daily"
+      ],
+      [
+        "Medication",
+        "Atorvastatin 20 mg oral at bedtime"
+      ],
+      [
+        "Allergy",
+        "Allergy: Penicillin"
+      ],
+      [
+        "Follow-up",
+        "Follow-up: Internal Medicine clinic in 7 days after discharge."
+      ],
+      [
+        "Medication",
+        "Complete medication list:"
+      ],
+      [
+        "Medication",
+        "Metformin 1000 mg oral twice daily"
+      ],
+      [
+        "Medication",
+        "Amlodipine 5 mg oral twice daily"
+      ],
+      [
+        "Allergy",
+        "Allergy: No known drug allergies"
+      ],
+      [
+        "Follow-up",
+        "Follow-up: Not arranged"
+      ]
+    ],
+    "question": "What blood pressure medication is recorded in this case?",
+    "expected": [
+      3,
+      9
+    ],
+    "abstain": false
+  }
+]

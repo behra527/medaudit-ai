@@ -1,0 +1,14 @@
+SYNTHETIC TEST RECORD - NOT FOR CLINICAL USE
+Discharge Summary
+Case code: CASE-2026-SYSCHECK
+Patient ID: PAT-SYS-901
+Discharge date: 2026-12-05
+Diagnosis:
+Type 2 diabetes mellitus, hypertension, and hypothyroidism.
+Allergy: No known drug allergies
+Follow-up: Not arranged
+Complete medication list:
+Metformin 1000 mg oral twice daily
+Amlodipine 5 mg oral twice daily
+Levothyroxine 100 mcg oral once daily
+Lisinopril 10 mg oral once daily

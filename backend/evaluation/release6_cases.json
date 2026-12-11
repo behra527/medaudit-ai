@@ -1,0 +1,792 @@
+[
+  {
+    "id": "C01",
+    "scenario": "explicit dose change",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug A 10 mg daily\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": [
+      "dose_mismatch"
+    ]
+  },
+  {
+    "id": "C02",
+    "scenario": "equivalent mass unit",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 1 g daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug A 1000 mg daily\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C03",
+    "scenario": "microgram conversion",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug B 500 mcg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug B 0.5 mg daily\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C04",
+    "scenario": "micro symbol",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug C 250 µg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug C .25 mg daily\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C05",
+    "scenario": "milliliter change",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug D 2 ml daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug D 3 ml daily\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": [
+      "dose_mismatch"
+    ]
+  },
+  {
+    "id": "C06",
+    "scenario": "incomparable volume and mass",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug E 5 ml daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug E 5 mg daily\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C07",
+    "scenario": "same frequency aliases",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg BID"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug A 5 mg twice daily\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C08",
+    "scenario": "every 24 hours",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg every 24 hours"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug A 5 mg once a day\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C09",
+    "scenario": "distinct frequency",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug A 5 mg TID\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": [
+      "frequency_mismatch"
+    ]
+  },
+  {
+    "id": "C10",
+    "scenario": "dose and frequency change",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug A 10 mg twice daily\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": [
+      "dose_mismatch",
+      "frequency_mismatch"
+    ]
+  },
+  {
+    "id": "C11",
+    "scenario": "route suffix",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg PO daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug A 5 mg by mouth daily\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C12",
+    "scenario": "different routes not comparable",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg orally daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug A 10 mg IV daily\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C13",
+    "scenario": "strength not dose",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug A 10 mg tablet\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C14",
+    "scenario": "explicit strength and dose",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 100 mg tablet; dose 50 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug A 100 mg tablet; dose 25 mg daily\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": [
+      "dose_mismatch"
+    ]
+  },
+  {
+    "id": "C15",
+    "scenario": "range not single dose",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug A 5-10 mg daily\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C16",
+    "scenario": "negative dose uncertain",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug A -10 mg daily\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C17",
+    "scenario": "weight based dose uncertain",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug A 10 mg/kg daily\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C18",
+    "scenario": "concentration not dose",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug A 10 mg/mL\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C19",
+    "scenario": "taper schedule uncertain",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug A 10 mg daily taper\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C20",
+    "scenario": "PRN with scheduled ambiguity",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug A 10 mg daily as needed\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C21",
+    "scenario": "historical prefix",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Historical: Drug A 10 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug A 5 mg daily\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C22",
+    "scenario": "historical section",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Home medications:\nDrug A 10 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug A 5 mg daily\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C23",
+    "scenario": "held medication",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Held: Drug A 10 mg daily\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C24",
+    "scenario": "stopped medication tail",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug A 10 mg daily discontinued\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C25",
+    "scenario": "possible medication",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Possible: Drug A 10 mg daily\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C26",
+    "scenario": "multiple explicit rows",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg daily; Drug B 20 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug A 5 mg daily; Drug B 30 mg daily\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": [
+      "dose_mismatch"
+    ]
+  },
+  {
+    "id": "C27",
+    "scenario": "nonmed measurement",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Lab results:\nCreatinine 5 mg/dL"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Lab results:\nCreatinine 10 mg/dL\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C28",
+    "scenario": "different medicines",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug B 10 mg daily\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C29",
+    "scenario": "medication list vs discharge",
+    "documents": [
+      {
+        "type": "medication_list",
+        "text": "Drug A 5 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug A 10 mg daily\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": [
+      "dose_mismatch"
+    ]
+  },
+  {
+    "id": "C30",
+    "scenario": "negative allergy conflict",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "No known allergies"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Allergy: Drug B\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": [
+      "allergy_conflict"
+    ]
+  },
+  {
+    "id": "C31",
+    "scenario": "positive versus negative",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Allergy: penicillin"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "NKDA\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": [
+      "allergy_conflict"
+    ]
+  },
+  {
+    "id": "C32",
+    "scenario": "named negative versus positive",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Allergy: no allergy to penicillin"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Allergy: penicillin\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": [
+      "allergy_conflict"
+    ]
+  },
+  {
+    "id": "C33",
+    "scenario": "named negative unrelated",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Allergy: no allergy to penicillin"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Allergy: latex\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C34",
+    "scenario": "same positive sets order",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Allergies: latex and penicillin"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Allergies: penicillin, latex\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C35",
+    "scenario": "allergies across lines",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Allergies:\npenicillin\nlatex"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Allergies: latex, penicillin\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C36",
+    "scenario": "different positive lists",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Allergy: penicillin"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Allergy: latex\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": [
+      "allergy_conflict"
+    ]
+  },
+  {
+    "id": "C37",
+    "scenario": "unknown allergy",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Allergy: unknown"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Allergy: latex\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C38",
+    "scenario": "ambiguous negation",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Allergy: no known allergies except latex"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Allergy: penicillin\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C39",
+    "scenario": "equivalent general negatives",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "No known allergies"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Allergies: none reported\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C40",
+    "scenario": "no follow-up statement",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug A 5 mg daily"
+      }
+    ],
+    "expected_categories": [
+      "missing_followup"
+    ]
+  },
+  {
+    "id": "C41",
+    "scenario": "follow-up explicitly unknown",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug A 5 mg daily\nFollow-up: not documented"
+      }
+    ],
+    "expected_categories": [
+      "missing_followup"
+    ]
+  },
+  {
+    "id": "C42",
+    "scenario": "follow-up explicit no need",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug A 5 mg daily\nFollow-up: not required"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C43",
+    "scenario": "follow-up heading",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug A 5 mg daily\nFollow-up:\nClinic visit in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C44",
+    "scenario": "explicit complete list omission",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg daily\nDrug B 10 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Complete medication list:\nDrug A 5 mg daily\nFollow-up:\nClinic visit in 7 days"
+      }
+    ],
+    "expected_categories": [
+      "omitted_medication"
+    ]
+  },
+  {
+    "id": "C45",
+    "scenario": "incomplete list not proof of omission",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg daily\nDrug B 10 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Medication list:\nDrug A 5 mg daily\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C46",
+    "scenario": "stopped drug named without dose",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg daily\nDrug B 10 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Complete medication list:\nDrug A 5 mg daily\nStopped: Drug B\nFollow-up:\nClinic visit in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C47",
+    "scenario": "unparsed complete list prevents absence inference",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg daily\nDrug B 10 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Complete medication list:\nDrug A 5 mg daily\nContinue other medications as before\nFollow-up:\nClinic visit in 7 days"
+      }
+    ],
+    "expected_categories": []
+  },
+  {
+    "id": "C48",
+    "scenario": "explicit chronological change",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Document date: 2026-11-01\nDrug A 5 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Document date: 2026-11-03\nDrug A 10 mg daily\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": [
+      "dose_mismatch"
+    ]
+  },
+  {
+    "id": "C49",
+    "scenario": "reverse dates remain reviewable",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Admission date: 2026-11-03\nDrug A 5 mg daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Discharge date: 2026-11-01\nDrug A 10 mg daily\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": [
+      "dose_mismatch"
+    ]
+  },
+  {
+    "id": "C50",
+    "scenario": "three document clinical QA",
+    "documents": [
+      {
+        "type": "admission_note",
+        "text": "Drug A 5 mg daily"
+      },
+      {
+        "type": "medication_list",
+        "text": "Drug A 5 mg twice daily"
+      },
+      {
+        "type": "discharge_summary",
+        "text": "Drug A 10 mg daily\nFollow-up in 7 days"
+      }
+    ],
+    "expected_categories": [
+      "dose_mismatch",
+      "frequency_mismatch"
+    ]
+  }
+]

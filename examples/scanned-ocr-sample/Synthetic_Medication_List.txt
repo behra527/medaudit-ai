@@ -1,0 +1,8 @@
+SYNTHETIC TEST RECORD - NOT FOR CLINICAL USE
+Document date: 2026-11-27
+Patient ID: PAT-OCR-001
+Allergy: Penicillin
+Complete medication list:
+Metformin 500 mg oral twice daily
+Amlodipine 5 mg oral once daily
+Atorvastatin 20 mg oral at bedtime

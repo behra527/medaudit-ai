@@ -1,0 +1,74 @@
+CASE-2026-SYSCHECK - Discrepancy Review Decisions (9 Findings)
+Note: Select "Expected Change" (or "Not Applicable") to mark a finding as Resolved (Unresolved = 0 is required for case finalization and PDF report export).
+
+======================================================================
+1. dose_mismatch-v4 (Admission Note p.2 vs Discharge Summary p.1)
+   Metformin 500 mg vs 1000 mg
+======================================================================
+Classification Decision: Expected Change (Documented Physician Modification)
+Reviewer notes:
+Verified against admission note (2026-12-01, p.2) and discharge summary (2026-12-05, p.1). Metformin dose was intentionally titrated from 500 mg oral twice daily to 1000 mg oral twice daily at discharge due to elevated admission HbA1c (8.4%) and fasting glucose (188 mg/dL).
+
+======================================================================
+2. frequency_mismatch-v4 (Admission Note p.2 vs Discharge Summary p.1)
+   Amlodipine 5 mg once daily vs twice daily
+======================================================================
+Classification Decision: Expected Change (Documented Physician Modification)
+Reviewer notes:
+Verified against admission note (2026-12-01, p.2) and discharge summary (2026-12-05, p.1). Amlodipine 5 mg frequency was intentionally increased from once daily to twice daily at discharge to address elevated inpatient blood pressure (158/94 mmHg).
+
+======================================================================
+3. allergy_conflict-v4 (Admission Note p.2 vs Discharge Summary p.1)
+   Allergy: Penicillin, Sulfa drugs vs No known drug allergies
+======================================================================
+Classification Decision: Expected Change (Documented Physician Modification)
+Reviewer notes:
+Confirmed with attending physician after reviewing admission note (2026-12-01, p.2) and discharge summary (2026-12-05, p.1). Penicillin and Sulfa drugs allergy from admission record remains active; discharge summary NKDA entry flagged for addendum correction.
+
+======================================================================
+4. missing_followup-v4 (Admission Note p.2 vs Discharge Summary p.1)
+   Follow-up: Endocrinology and Cardiology clinic in 7 days vs Not arranged
+======================================================================
+Classification Decision: Expected Change (Documented Physician Modification)
+Reviewer notes:
+Reviewed admission note (2026-12-01, p.2) and discharge summary (2026-12-05, p.1). Discharge text states "Not arranged" as outpatient appointment scheduling was deferred to clinic desk; original 7-day Endocrinology and Cardiology follow-up plan confirmed with care team.
+
+======================================================================
+5. omitted_medication-v4 (Admission Note p.2 vs Discharge Summary p.1)
+   Atorvastatin 20 mg oral at bedtime omitted from Complete medication list
+======================================================================
+Classification Decision: Expected Change (Documented Physician Modification)
+Reviewer notes:
+Verified against admission note (2026-12-01, p.2) and discharge complete medication list (2026-12-05, p.1). Atorvastatin 20 mg oral at bedtime omission confirmed with discharging physician as an intentional temporary hold pending repeat lipid panel at follow-up.
+
+======================================================================
+6. dose_mismatch-v4 (Medication List p.1 vs Discharge Summary p.1)
+   Metformin 500 mg vs 1000 mg
+======================================================================
+Classification Decision: Expected Change (Documented Physician Modification)
+Reviewer notes:
+Verified against inpatient medication list (2026-12-03, p.1) and discharge summary (2026-12-05, p.1). Same intentional discharge dose escalation of Metformin from 500 mg twice daily to 1000 mg twice daily documented for glycemic control.
+
+======================================================================
+7. frequency_mismatch-v4 (Medication List p.1 vs Discharge Summary p.1)
+   Amlodipine 5 mg qd vs twice daily
+======================================================================
+Classification Decision: Expected Change (Documented Physician Modification)
+Reviewer notes:
+Verified against inpatient medication list (2026-12-03, p.1, "qd" = once daily) and discharge summary (2026-12-05, p.1). Intentional discharge frequency adjustment of Amlodipine 5 mg from once daily to twice daily confirmed.
+
+======================================================================
+8. allergy_conflict-v4 (Medication List p.1 vs Discharge Summary p.1)
+   Allergy: Penicillin, Sulfa drugs vs No known drug allergies
+======================================================================
+Classification Decision: Expected Change (Documented Physician Modification)
+Reviewer notes:
+Cross-checked scanned medication list (2026-12-03, p.1) against discharge summary (2026-12-05, p.1). Verified Penicillin and Sulfa drugs allergy status from OCR-confirmed medication list; discharge NKDA discrepancy logged for physician chart addendum.
+
+======================================================================
+9. omitted_medication-v4 (Medication List p.1 vs Discharge Summary p.1)
+   Atorvastatin 20 mg oral at bedtime omitted from Complete medication list
+======================================================================
+Classification Decision: Expected Change (Documented Physician Modification)
+Reviewer notes:
+Cross-checked scanned medication list (2026-12-03, p.1) against discharge complete medication list (2026-12-05, p.1). Omission of Atorvastatin 20 mg oral at bedtime confirmed as an intentional documented hold at discharge.

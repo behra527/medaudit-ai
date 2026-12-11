@@ -1,0 +1,17 @@
+SYNTHETIC TEST RECORD - NOT FOR CLINICAL USE
+Admission Notes
+Case code: CASE-2026-001
+Patient ID: PAT-001
+Patient name: Ali Hassan (fictional)
+Age: 45
+Gender: Male
+Admission date: 2026-11-25
+Department: Internal Medicine
+Diagnosis:
+Type 2 diabetes mellitus and hypertension.
+Allergy: Penicillin
+Follow-up: Internal Medicine clinic in 7 days after discharge.
+Current medications:
+Metformin 500 mg oral twice daily
+Amlodipine 5 mg oral once daily
+Atorvastatin 20 mg oral at bedtime

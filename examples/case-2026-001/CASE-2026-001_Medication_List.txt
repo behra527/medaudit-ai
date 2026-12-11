@@ -1,0 +1,10 @@
+SYNTHETIC TEST RECORD - NOT FOR CLINICAL USE
+Medication List
+Case code: CASE-2026-001
+Patient ID: PAT-001
+Document date: 2026-11-27
+Allergy: Penicillin
+Complete medication list:
+Metformin 500 mg oral twice daily
+Amlodipine 5 mg oral once daily
+Atorvastatin 20 mg oral at bedtime

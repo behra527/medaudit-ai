@@ -1,0 +1,2 @@
+Drug A 10 mg twice daily
+Allergy: Drug B

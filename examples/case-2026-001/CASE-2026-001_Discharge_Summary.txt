@@ -1,0 +1,12 @@
+SYNTHETIC TEST RECORD - NOT FOR CLINICAL USE
+Discharge Summary
+Case code: CASE-2026-001
+Patient ID: PAT-001
+Discharge date: 2026-11-28
+Diagnosis:
+Type 2 diabetes mellitus and hypertension.
+Allergy: No known drug allergies
+Follow-up: Not arranged
+Complete medication list:
+Metformin 1000 mg oral twice daily
+Amlodipine 5 mg oral twice daily

@@ -1,0 +1,402 @@
+[
+  {
+    "text": "Drug A 5 mg daily",
+    "expected": [
+      {
+        "type": "medication",
+        "name": "drug a",
+        "normalized": "5 mg",
+        "frequency": "once daily",
+        "context": "current",
+        "status": "unverified",
+        "strength": null,
+        "route": null
+      }
+    ]
+  },
+  {
+    "text": "Drug B 1 g BID",
+    "expected": [
+      {
+        "type": "medication",
+        "name": "drug b",
+        "normalized": "1000 mg",
+        "frequency": "twice daily",
+        "context": "current",
+        "status": "unverified",
+        "strength": null,
+        "route": null
+      }
+    ]
+  },
+  {
+    "text": "Drug C 250 µg every 24 hours",
+    "expected": [
+      {
+        "type": "medication",
+        "name": "drug c",
+        "normalized": "0.25 mg",
+        "frequency": "once daily",
+        "context": "current",
+        "status": "unverified",
+        "strength": null,
+        "route": null
+      }
+    ]
+  },
+  {
+    "text": "Drug D .5 mg by mouth nightly",
+    "expected": [
+      {
+        "type": "medication",
+        "name": "drug d",
+        "normalized": "0.5 mg",
+        "frequency": "at bedtime",
+        "context": "current",
+        "status": "unverified",
+        "strength": null,
+        "route": "oral"
+      }
+    ]
+  },
+  {
+    "text": "Medication: Drug E 3 mL twice a day",
+    "expected": [
+      {
+        "type": "medication",
+        "name": "drug e",
+        "normalized": "3 ml",
+        "frequency": "twice daily",
+        "context": "current",
+        "status": "unverified",
+        "strength": null,
+        "route": null
+      }
+    ]
+  },
+  {
+    "text": "• Drug A 100 mg tablet; dose 25 mg q8h",
+    "expected": [
+      {
+        "type": "medication",
+        "name": "drug a",
+        "normalized": "25 mg",
+        "frequency": "three times daily",
+        "context": "current",
+        "status": "unverified",
+        "strength": "100 mg",
+        "route": null
+      }
+    ]
+  },
+  {
+    "text": "Drug A 100 mg tablet",
+    "expected": [
+      {
+        "type": "medication",
+        "name": "drug a",
+        "normalized": "",
+        "frequency": "",
+        "context": "current",
+        "status": "uncertain",
+        "strength": "100 mg",
+        "route": null
+      }
+    ]
+  },
+  {
+    "text": "Historical: Drug A 5 mg daily",
+    "expected": [
+      {
+        "type": "medication",
+        "name": "drug a",
+        "normalized": "5 mg",
+        "frequency": "once daily",
+        "context": "historical",
+        "status": "unverified",
+        "strength": null,
+        "route": null
+      }
+    ]
+  },
+  {
+    "text": "Home medications:\nDrug A 5 mg daily",
+    "expected": [
+      {
+        "type": "medication",
+        "name": "drug a",
+        "normalized": "5 mg",
+        "frequency": "once daily",
+        "context": "historical",
+        "status": "unverified",
+        "strength": null,
+        "route": null
+      }
+    ]
+  },
+  {
+    "text": "Stopped: Drug A 5 mg daily",
+    "expected": [
+      {
+        "type": "medication",
+        "name": "drug a",
+        "normalized": "5 mg",
+        "frequency": "once daily",
+        "context": "not_current",
+        "status": "unverified",
+        "strength": null,
+        "route": null
+      }
+    ]
+  },
+  {
+    "text": "Drug A 5 mg daily discontinued",
+    "expected": [
+      {
+        "type": "medication",
+        "name": "drug a",
+        "normalized": "5 mg",
+        "frequency": "once daily",
+        "context": "not_current",
+        "status": "unverified",
+        "strength": null,
+        "route": null
+      }
+    ]
+  },
+  {
+    "text": "Possible: Drug A 5 mg daily",
+    "expected": [
+      {
+        "type": "medication",
+        "name": "drug a",
+        "normalized": "",
+        "frequency": "once daily",
+        "context": "uncertain",
+        "status": "uncertain",
+        "strength": null,
+        "route": null
+      }
+    ]
+  },
+  {
+    "text": "Drug A 5-10 mg daily",
+    "expected": [
+      {
+        "type": "medication",
+        "name": "drug a",
+        "normalized": "",
+        "frequency": "once daily",
+        "context": "current",
+        "status": "uncertain",
+        "strength": null,
+        "route": null
+      }
+    ]
+  },
+  {
+    "text": "Drug A -5 mg daily",
+    "expected": [
+      {
+        "type": "medication",
+        "name": "drug a",
+        "normalized": "",
+        "frequency": "once daily",
+        "context": "current",
+        "status": "uncertain",
+        "strength": null,
+        "route": null
+      }
+    ]
+  },
+  {
+    "text": "Drug A 5 mg/kg daily",
+    "expected": [
+      {
+        "type": "medication",
+        "name": "drug a",
+        "normalized": "",
+        "frequency": "once daily",
+        "context": "current",
+        "status": "uncertain",
+        "strength": null,
+        "route": null
+      }
+    ]
+  },
+  {
+    "text": "Drug A 5 mg/mL",
+    "expected": [
+      {
+        "type": "medication",
+        "name": "drug a",
+        "normalized": "",
+        "frequency": "",
+        "context": "current",
+        "status": "uncertain",
+        "strength": "5 mg",
+        "route": null
+      }
+    ]
+  },
+  {
+    "text": "Drug A 5 mg daily as needed",
+    "expected": [
+      {
+        "type": "medication",
+        "name": "drug a",
+        "normalized": "",
+        "frequency": "",
+        "context": "current",
+        "status": "uncertain",
+        "strength": null,
+        "route": null
+      }
+    ]
+  },
+  {
+    "text": "Drug A 5 mg IV q12h",
+    "expected": [
+      {
+        "type": "medication",
+        "name": "drug a",
+        "normalized": "5 mg",
+        "frequency": "twice daily",
+        "context": "current",
+        "status": "unverified",
+        "strength": null,
+        "route": "intravenous"
+      }
+    ]
+  },
+  {
+    "text": "Drug A 5 mg when required",
+    "expected": [
+      {
+        "type": "medication",
+        "name": "drug a",
+        "normalized": "5 mg",
+        "frequency": "as needed",
+        "context": "current",
+        "status": "unverified",
+        "strength": null,
+        "route": null
+      }
+    ]
+  },
+  {
+    "text": "Drug A 5 mg weekly",
+    "expected": [
+      {
+        "type": "medication",
+        "name": "drug a",
+        "normalized": "5 mg",
+        "frequency": "once weekly",
+        "context": "current",
+        "status": "unverified",
+        "strength": null,
+        "route": null
+      }
+    ]
+  },
+  {
+    "text": "No known allergies",
+    "expected": [
+      {
+        "type": "allergy",
+        "name": "Allergy",
+        "normalized": "none reported",
+        "status": "unverified",
+        "context": "current",
+        "allergyState": "none"
+      }
+    ]
+  },
+  {
+    "text": "Allergy: penicillin, latex",
+    "expected": [
+      {
+        "type": "allergy",
+        "name": "Allergy",
+        "normalized": "latex,penicillin",
+        "status": "unverified",
+        "context": "current",
+        "allergyState": "positive"
+      }
+    ]
+  },
+  {
+    "text": "Allergy: no allergy to penicillin",
+    "expected": [
+      {
+        "type": "allergy",
+        "name": "Allergy",
+        "normalized": "penicillin",
+        "status": "unverified",
+        "context": "current",
+        "allergyState": "negative_named"
+      }
+    ]
+  },
+  {
+    "text": "Allergy: unknown",
+    "expected": [
+      {
+        "type": "allergy",
+        "name": "Allergy",
+        "normalized": "",
+        "status": "uncertain",
+        "context": "uncertain",
+        "allergyState": "unknown"
+      }
+    ]
+  },
+  {
+    "text": "Follow-up in 7 days",
+    "expected": [
+      {
+        "type": "follow-up",
+        "name": "Follow-up",
+        "normalized": "follow-up in 7 days",
+        "status": "unverified",
+        "followupState": "documented"
+      }
+    ]
+  },
+  {
+    "text": "Follow-up: not documented",
+    "expected": [
+      {
+        "type": "follow-up",
+        "name": "Follow-up",
+        "normalized": "follow-up: not documented",
+        "status": "uncertain",
+        "followupState": "unknown"
+      }
+    ]
+  },
+  {
+    "text": "Follow-up: not required",
+    "expected": [
+      {
+        "type": "follow-up",
+        "name": "Follow-up",
+        "normalized": "follow-up: not required",
+        "status": "unverified",
+        "followupState": "explicit_none"
+      }
+    ]
+  },
+  {
+    "text": "Creatinine 5 mg/dL",
+    "expected": []
+  },
+  {
+    "text": "Lab results:\nGlucose 5 mg/dL",
+    "expected": []
+  },
+  {
+    "text": "Document date: 2026-11-01",
+    "expected": []
+  }
+]

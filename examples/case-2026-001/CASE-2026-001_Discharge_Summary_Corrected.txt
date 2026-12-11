@@ -1,0 +1,13 @@
+SYNTHETIC TEST RECORD - NOT FOR CLINICAL USE
+Corrected Discharge Summary
+Case code: CASE-2026-001
+Patient ID: PAT-001
+Discharge date: 2026-11-28
+Diagnosis:
+Type 2 diabetes mellitus and hypertension.
+Allergy: Penicillin
+Follow-up: Internal Medicine clinic in 7 days after discharge.
+Complete medication list:
+Metformin 500 mg oral twice daily
+Amlodipine 5 mg oral once daily
+Atorvastatin 20 mg oral at bedtime

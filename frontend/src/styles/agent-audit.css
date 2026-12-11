@@ -1,0 +1,132 @@
+.agent-control,
+.agent-section {
+  padding: 20px;
+  margin-bottom: 16px;
+  min-width: 0;
+}
+.agent-control h2,
+.agent-section h2 {
+  font-size: 18px;
+  margin: 0 0 9px;
+  color: #353478;
+}
+.agent-control p,
+.agent-section p {
+  overflow-wrap: anywhere;
+  margin: 8px 0;
+}
+.agent-control label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 14px 0 6px;
+}
+.agent-input {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.agent-input input {
+  flex: 1;
+  min-width: min(220px, 100%);
+  border: 1px solid #dce0ec;
+  border-radius: 8px;
+  padding: 10px;
+  color: #22243a;
+  background: white;
+}
+.agent-snapshot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  margin: 12px 0;
+  color: #64677a;
+  font-size: 13px;
+}
+.agent-snapshot strong {
+  color: #974900;
+}
+.agent-stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.agent-stage {
+  padding: 16px;
+  min-width: 0;
+}
+.agent-stage-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.agent-stage h3 {
+  font-size: 15px;
+  flex: 1;
+  margin: 0;
+  min-width: 100px;
+}
+.agent-number {
+  background: #eeedfc;
+  color: #4b49ac;
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-weight: 700;
+}
+.agent-status {
+  font-size: 11px;
+  border-radius: 6px;
+  padding: 4px 7px;
+  background: #eaf5ee;
+  color: #21643c;
+}
+.agent-status.warning {
+  background: #fff2db;
+  color: #805009;
+}
+.agent-stage small,
+.agent-muted {
+  font-size: 12px;
+  color: #64677a;
+  overflow-wrap: anywhere;
+}
+.agent-stage p {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  margin: 10px 0;
+}
+.agent-answer {
+  white-space: pre-wrap;
+}
+.agent-finding {
+  border-top: 1px solid #e6e7ef;
+  padding: 14px 0;
+  overflow-wrap: anywhere;
+}
+.agent-finding p {
+  font-size: 13px;
+}
+.agent-section ul {
+  padding-left: 22px;
+  list-style: disc;
+}
+.agent-section li {
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1050px) {
+  .agent-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .agent-stages {
+    grid-template-columns: 1fr;
+  }
+  .agent-input button {
+    width: 100%;
+  }
+}
