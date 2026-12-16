@@ -1,4 +1,4 @@
-# MedAudit AI — Local-First Clinical Document Quality Assurance Platform
+# MedAudit AI  Local-First Clinical Document Quality Assurance Platform
 
 **Privacy-Preserving Clinical Document Auditing, Cross-Document Discrepancy Detection, Evidence Traceability & Human-Governed AI Review**
 
@@ -830,6 +830,3 @@ AI Engineer | Senior AI Engineer | AI/ML Solutions Architect | Generative AI Eng
 
 Focused on production-grade AI systems, LLM applications, multi-agent architectures, retrieval-augmented generation, and intelligent automation.
 
----
-
-**MedAudit AI — Making Clinical Documentation More Traceable, Auditable, and Consistent.**
