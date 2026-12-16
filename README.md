@@ -814,14 +814,6 @@ It does not establish the clinical correctness of a treatment plan, replace heal
 
 Its outputs are documentation review findings and evidence references, not clinical diagnoses.
 
----
-
-# License
-
-Add the appropriate open-source or proprietary license before public distribution.
-
----
-
 # Author
 
 **Muhammad Behram Hassan**
