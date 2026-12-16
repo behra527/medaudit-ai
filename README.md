@@ -1,13 +1,38 @@
-# MedAudit AI Local-First Clinical Document Quality Assurance Platform
+# MedAudit AI — Local-First Clinical Document Quality Assurance Platform
 
 **Privacy-Preserving Clinical Document Auditing, Cross-Document Discrepancy Detection, Evidence Traceability & Human-Governed AI Review**
 
 \<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.12-3776AB?logo=python\&logoColor=white)" alt="Python 3.12" />   \<img src="[https://img.shields.io/badge/FastAPI-0.115%2B-009688?logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-0.115%2B-009688?logo=fastapi\&logoColor=white)" alt="FastAPI" />   \<img src="[https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black](https://img.shields.io/badge/React-19-61DAFB?logo=react\&logoColor=black)" alt="React 19" />   \<img src="[https://img.shields.io/badge/TypeScript-7.0-3178C6?logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-7.0-3178C6?logo=typescript\&logoColor=white)" alt="TypeScript" />   \<img src="[https://img.shields.io/badge/Vite-8.4-646CFF?logo=vite&logoColor=white](https://img.shields.io/badge/Vite-8.4-646CFF?logo=vite\&logoColor=white)" alt="Vite" />   \<img src="[https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?logo=tailwindcss&logoColor=white](https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?logo=tailwindcss\&logoColor=white)" alt="Tailwind CSS" />   \<img src="[https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql\&logoColor=white)" alt="PostgreSQL" />   \<img src="[https://img.shields.io/badge/Vector_Search-FAISS-0467DF](https://img.shields.io/badge/Vector_Search-FAISS-0467DF)" alt="FAISS" />   \<img src="[https://img.shields.io/badge/Local_LLM-Ollama-111827](https://img.shields.io/badge/Local_LLM-Ollama-111827)" alt="Ollama" />   \<img src="[https://img.shields.io/badge/OCR-Tesseract-2E7D32](https://img.shields.io/badge/OCR-Tesseract-2E7D32)" alt="Tesseract OCR" /> \</p>
 
-
 > **Important Safety Notice**
 >
 > MedAudit AI is designed strictly for synthetic clinical records, academic research, and demonstration workflows. It does not provide medical advice, diagnoses, prescribing recommendations, or autonomous clinical decisions. It is not a certified medical device. All discrepancy findings require human review.
+
+---
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Core Capabilities](#core-capabilities)
+  - [Role-Based Access Control](#1-role-based-access-control)
+  - [Multi-Format Document Processing](#2-multi-format-document-processing)
+  - [Clinical NLP and Discrepancy Detection](#3-deterministic-clinical-nlp--discrepancy-detection)
+  - [Grounded Local RAG](#4-grounded-local-rag)
+  - [Multi-Agent Audit Pipeline](#5-six-stage-sequential-multi-agent-audit)
+  - [Medical Knowledge Graph](#6-medical-knowledge-graph)
+  - [Documentation Completeness](#7-documentation-completeness-rules)
+  - [Audit Trail and Reporting](#8-immutable-audit-trail--versioned-reporting)
+- [Architecture and System Design](#architecture--system-design)
+- [Screenshots](#screenshots--application-interface)
+- [Technology Stack](#technology-stack)
+- [Project Structure](#project-structure)
+- [Installation and Local Development](#installation--local-development)
+- [Testing and Evaluation](#testing--evaluation)
+- [Privacy, Security and Clinical Safety](#privacy-security--clinical-safety)
+- [Engineering Principles](#engineering-principles)
+- [Project Scope and Limitations](#project-scope--limitations)
+- [License](#license)
+- [Author](#author)
 
 ---
 
@@ -73,7 +98,7 @@ Supports the following document formats:
 | PNG        | Offline OCR                                     |
 | JPG / JPEG | Offline OCR                                     |
 
-Additional processing capabilities:
+**Additional processing capabilities:**
 
 - SHA-256 document deduplication.
 - Document version replacement.
@@ -561,6 +586,8 @@ git clone https://github.com/YOUR_USERNAME/MedAudit_AI.git
 cd MedAudit_AI
 ```
 
+Replace `YOUR_USERNAME` with the actual GitHub account or organization.
+
 ## 2. First-Time Setup
 
 Run PowerShell with the required execution permissions:
@@ -794,3 +821,9 @@ AI Engineer | Senior AI Engineer | AI/ML Solutions Architect | Generative AI Eng
 
 Focused on production-grade AI systems, LLM applications, multi-agent architectures, retrieval-augmented generation, and intelligent automation.
 
+---
+
+\<p align="center">
+&#x20; \<strong>MedAudit AI\</strong>\<br/>
+&#x20; Making Clinical Documentation More Traceable, Auditable, and Consistent.
+\</p>
