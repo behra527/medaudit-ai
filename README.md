@@ -2,7 +2,16 @@
 
 **Privacy-Preserving Clinical Document Auditing, Cross-Document Discrepancy Detection, Evidence Traceability & Human-Governed AI Review**
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.12-3776AB?logo=python\&logoColor=white)" alt="Python 3.12" />   \<img src="[https://img.shields.io/badge/FastAPI-0.115%2B-009688?logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-0.115%2B-009688?logo=fastapi\&logoColor=white)" alt="FastAPI" />   \<img src="[https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black](https://img.shields.io/badge/React-19-61DAFB?logo=react\&logoColor=black)" alt="React 19" />   \<img src="[https://img.shields.io/badge/TypeScript-7.0-3178C6?logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-7.0-3178C6?logo=typescript\&logoColor=white)" alt="TypeScript" />   \<img src="[https://img.shields.io/badge/Vite-8.4-646CFF?logo=vite&logoColor=white](https://img.shields.io/badge/Vite-8.4-646CFF?logo=vite\&logoColor=white)" alt="Vite" />   \<img src="[https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?logo=tailwindcss&logoColor=white](https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?logo=tailwindcss\&logoColor=white)" alt="Tailwind CSS" />   \<img src="[https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql\&logoColor=white)" alt="PostgreSQL" />   \<img src="[https://img.shields.io/badge/Vector_Search-FAISS-0467DF](https://img.shields.io/badge/Vector_Search-FAISS-0467DF)" alt="FAISS" />   \<img src="[https://img.shields.io/badge/Local_LLM-Ollama-111827](https://img.shields.io/badge/Local_LLM-Ollama-111827)" alt="Ollama" />   \<img src="[https://img.shields.io/badge/OCR-Tesseract-2E7D32](https://img.shields.io/badge/OCR-Tesseract-2E7D32)" alt="Tesseract OCR" /> \</p>
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.0-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-8.4-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![FAISS](https://img.shields.io/badge/Vector_Search-FAISS-0467DF)](https://github.com/facebookresearch/faiss)
+[![Ollama](https://img.shields.io/badge/Local_LLM-Ollama-111827)](https://ollama.com/)
+[![Tesseract](https://img.shields.io/badge/OCR-Tesseract-2E7D32)](https://github.com/tesseract-ocr/tesseract)
 
 > **Important Safety Notice**
 >
@@ -91,12 +100,12 @@ Separate application portals provide controlled access to clinical auditing and 
 
 Supports the following document formats:
 
-| Format     | Processing                                      |
-| ---------- | ----------------------------------------------- |
-| PDF        | Native text extraction and scanned-document OCR |
-| TXT        | UTF-8 text extraction                           |
-| PNG        | Offline OCR                                     |
-| JPG / JPEG | Offline OCR                                     |
+| Format | Processing |
+|---|---|
+| PDF | Native text extraction and scanned-document OCR |
+| TXT | UTF-8 text extraction |
+| PNG | Offline OCR |
+| JPG / JPEG | Offline OCR |
 
 **Additional processing capabilities:**
 
@@ -125,23 +134,23 @@ The Clinical NLP Engine (`v4`) extracts structured clinical information and perf
 
 **Normalization examples**
 
-| Input     | Canonical Representation            |
-| --------- | ----------------------------------- |
-| `500 mcg` | Normalized mass quantity            |
-| `0.5 mg`  | Equivalent normalized mass quantity |
-| `qd`      | `once daily`                        |
+| Input | Canonical Representation |
+|---|---|
+| `500 mcg` | Normalized mass quantity |
+| `0.5 mg` | Equivalent normalized mass quantity |
+| `qd` | `once daily` |
 
 Normalization enables more consistent comparison of clinical statements.
 
 **Supported discrepancy categories**
 
-| Category             | Description                                 |
-| -------------------- | ------------------------------------------- |
-| `dose_mismatch`      | Inconsistent medication dosage              |
-| `frequency_mismatch` | Inconsistent medication frequency           |
-| `allergy_conflict`   | Conflicting allergy documentation           |
+| Category | Description |
+|---|---|
+| `dose_mismatch` | Inconsistent medication dosage |
+| `frequency_mismatch` | Inconsistent medication frequency |
+| `allergy_conflict` | Conflicting allergy documentation |
 | `omitted_medication` | Medication missing from a relevant document |
-| `missing_followup`   | Missing follow-up documentation             |
+| `missing_followup` | Missing follow-up documentation |
 
 The discrepancy engine uses deterministic rules rather than delegating these comparisons to unrestricted LLM interpretation.
 
@@ -281,15 +290,15 @@ flowchart TB
 
 ### Architecture Responsibilities
 
-| Layer            | Responsibility                                                             |
-| ---------------- | -------------------------------------------------------------------------- |
-| Presentation     | Reviewer and administrator interfaces                                      |
-| API              | Authentication, authorization, case management, and workflow orchestration |
-| Processing       | Document extraction, OCR, clinical NLP, and discrepancy detection          |
-| Persistence      | Cases, documents, findings, jobs, and audit events                         |
-| Vector Retrieval | Case-scoped FAISS semantic indexing                                        |
-| Local AI         | Embedding generation and grounded answer synthesis                         |
-| Reporting        | Versioned PDF audit reports and evidence presentation                      |
+| Layer | Responsibility |
+|---|---|
+| Presentation | Reviewer and administrator interfaces |
+| API | Authentication, authorization, case management, and workflow orchestration |
+| Processing | Document extraction, OCR, clinical NLP, and discrepancy detection |
+| Persistence | Cases, documents, findings, jobs, and audit events |
+| Vector Retrieval | Case-scoped FAISS semantic indexing |
+| Local AI | Embedding generation and grounded answer synthesis |
+| Reporting | Versioned PDF audit reports and evidence presentation |
 
 ## 2. Clinical Document Processing Pipeline
 
@@ -336,13 +345,13 @@ flowchart LR
 
 Evidence references use the following conceptual structure:
 
-| Field         | Purpose                        |
-| ------------- | ------------------------------ |
-| `documentId`  | Identifies the source document |
-| `pageNumber`  | Identifies the source page     |
-| `startOffset` | Starting character position    |
-| `endOffset`   | Ending character position      |
-| `text`        | Exact extracted evidence       |
+| Field | Purpose |
+|---|---|
+| `documentId` | Identifies the source document |
+| `pageNumber` | Identifies the source page |
+| `startOffset` | Starting character position |
+| `endOffset` | Ending character position |
+| `text` | Exact extracted evidence |
 
 This structure allows reviewers to inspect the original context supporting each finding.
 
@@ -381,14 +390,14 @@ flowchart TD
 
 ### Stage Responsibilities
 
-| Stage | Agent                | Responsibility                                                |
-| ----- | -------------------- | ------------------------------------------------------------- |
-| 01    | Extraction Agent     | Extract clinical facts, evidence spans, and pending OCR items |
-| 02    | Retrieval Agent      | Perform case-scoped FAISS retrieval and local Q&A             |
-| 03    | Discrepancy Agent    | Compare normalized clinical facts using deterministic rules   |
-| 04    | Verification Agent   | Validate source pages, offsets, and citation integrity        |
-| 05    | Prioritization Agent | Order findings for attention-first review                     |
-| 06    | Reporting Agent      | Prepare blockers, findings, and human review handoff          |
+| Stage | Agent | Responsibility |
+|---|---|---|
+| 01 | Extraction Agent | Extract clinical facts, evidence spans, and pending OCR items |
+| 02 | Retrieval Agent | Perform case-scoped FAISS retrieval and local Q&A |
+| 03 | Discrepancy Agent | Compare normalized clinical facts using deterministic rules |
+| 04 | Verification Agent | Validate source pages, offsets, and citation integrity |
+| 05 | Prioritization Agent | Order findings for attention-first review |
+| 06 | Reporting Agent | Prepare blockers, findings, and human review handoff |
 
 The six stages form a sequential audit orchestration pipeline; their outputs are subject to source-integrity checks and human review.
 
@@ -442,27 +451,27 @@ The following screenshots illustrate the primary application workflows.
 
 ### 1. Clinical Reviewer Dashboard
 
-
+![Clinical Reviewer Dashboard](docs/screenshots/01-clinical-dashboard.png)
 
 ### 2. Discrepancy Findings — Source Evidence Comparison
 
-
+![Discrepancy Findings](docs/screenshots/02-discrepancy-findings.png)
 
 ### 3. Medical AI Assistant — Grounded Local RAG
 
-
+![Medical AI Assistant](docs/screenshots/03-medical-ai-assistant.png)
 
 ### 4. Multi-Agent Clinical Audit Pipeline
 
-
+![Multi-Agent Audit](docs/screenshots/04-multi-agent-audit.png)
 
 ### 5. Medical Knowledge Graph — Evidence Provenance
 
-
+![Medical Knowledge Graph](docs/screenshots/05-knowledge-graph.png)
 
 ### 6. Administrator Operations Dashboard
 
-
+![Administrator Dashboard](docs/screenshots/06-admin-dashboard.png)
 
 ---
 
@@ -470,45 +479,45 @@ The following screenshots illustrate the primary application workflows.
 
 ## Backend & API
 
-| Technology    | Purpose                                            |
-| ------------- | -------------------------------------------------- |
-| Python 3.12   | Backend implementation                             |
-| FastAPI       | REST API and application services                  |
-| SQLAlchemy    | Database access and ORM                            |
-| Alembic       | Database schema migrations                         |
-| PostgreSQL 16 | Primary relational database                        |
-| SQLite        | Alternative supported local database configuration |
-| Pytest        | Backend testing                                    |
+| Technology | Purpose |
+|---|---|
+| Python 3.12 | Backend implementation |
+| FastAPI | REST API and application services |
+| SQLAlchemy | Database access and ORM |
+| Alembic | Database schema migrations |
+| PostgreSQL 16 | Primary relational database |
+| SQLite | Alternative supported local database configuration |
+| Pytest | Backend testing |
 
 ## Frontend
 
-| Technology     | Purpose                                |
-| -------------- | -------------------------------------- |
-| React 19       | Component-based UI                     |
-| TypeScript     | Static typing                          |
-| Vite           | Frontend development and build tooling |
-| Tailwind CSS 4 | Styling and UI composition             |
-| Playwright     | Browser acceptance testing             |
+| Technology | Purpose |
+|---|---|
+| React 19 | Component-based UI |
+| TypeScript | Static typing |
+| Vite | Frontend development and build tooling |
+| Tailwind CSS 4 | Styling and UI composition |
+| Playwright | Browser acceptance testing |
 
 ## AI, NLP & Retrieval
 
-| Technology                    | Purpose                              |
-| ----------------------------- | ------------------------------------ |
-| FAISS                         | Local vector similarity search       |
-| Ollama                        | Local LLM and embedding runtime      |
-| qwen3.5:2b                    | Local answer synthesis               |
-| nomic-embed-text              | Semantic embedding generation        |
-| Deterministic Clinical NLP v4 | Structured clinical fact extraction  |
-| Rule Engine                   | Cross-document discrepancy detection |
+| Technology | Purpose |
+|---|---|
+| FAISS | Local vector similarity search |
+| Ollama | Local LLM and embedding runtime |
+| qwen3.5:2b | Local answer synthesis |
+| nomic-embed-text | Semantic embedding generation |
+| Deterministic Clinical NLP v4 | Structured clinical fact extraction |
+| Rule Engine | Cross-document discrepancy detection |
 
 ## Document Processing & Reporting
 
-| Technology    | Purpose                                     |
-| ------------- | ------------------------------------------- |
-| PyMuPDF       | PDF text extraction                         |
-| Tesseract OCR | Offline image and scanned-document OCR      |
-| SHA-256       | Document deduplication and report integrity |
-| ReportLab     | PDF audit report generation                 |
+| Technology | Purpose |
+|---|---|
+| PyMuPDF | PDF text extraction |
+| Tesseract OCR | Offline image and scanned-document OCR |
+| SHA-256 | Document deduplication and report integrity |
+| ReportLab | PDF audit report generation |
 
 ---
 
@@ -566,15 +575,15 @@ MedAudit AI is designed for local-first execution with offline document processi
 
 ## Prerequisites
 
-| Dependency     | Requirement                                       | Purpose                     |
-| -------------- | ------------------------------------------------- | --------------------------- |
-| Python         | 3.12                                              | Backend                     |
-| Node.js        | Compatible with frontend dependencies             | Frontend                    |
-| npm            | Installed with Node.js                            | Dependency management       |
-| Docker Desktop | Required by the supplied PostgreSQL Compose setup | Database                    |
-| Tesseract OCR  | Optional                                          | Scanned document extraction |
-| Ollama         | Optional                                          | Local RAG and AI Q&A        |
-| PostgreSQL     | 16                                                | Primary database            |
+| Dependency | Requirement | Purpose |
+|---|---|---|
+| Python | 3.12 | Backend |
+| Node.js | Compatible with frontend dependencies | Frontend |
+| npm | Installed with Node.js | Dependency management |
+| Docker Desktop | Required by the supplied PostgreSQL Compose setup | Database |
+| Tesseract OCR | Optional | Scanned document extraction |
+| Ollama | Optional | Local RAG and AI Q&A |
+| PostgreSQL | 16 | Primary database |
 
 **Optional integrations:** Tesseract is required for scanned document OCR. Ollama is required for local semantic retrieval and Q&A.
 
@@ -823,7 +832,4 @@ Focused on production-grade AI systems, LLM applications, multi-agent architectu
 
 ---
 
-\<p align="center">
-&#x20; \<strong>MedAudit AI\</strong>\<br/>
-&#x20; Making Clinical Documentation More Traceable, Auditable, and Consistent.
-\</p>
+**MedAudit AI — Making Clinical Documentation More Traceable, Auditable, and Consistent.**
